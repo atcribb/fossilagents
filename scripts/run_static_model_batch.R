@@ -20,8 +20,8 @@ if (!file.exists(world_state)) {
   stop("world_state file does not exist: ", world_state)
 }
 
-n_runs <- 5
-timesteps <- 50
+n_runs <- 50
+timesteps <- 20
 output_root <- "output"
 dir.create(output_root, recursive = TRUE, showWarnings = FALSE)
 
@@ -47,22 +47,22 @@ for (run_id in seq_len(n_runs)) {
       timestep = t,
       history_list = agent_population_history,
       world_file = world_state,
-      carrying_capacity = 500
+      carrying_capacity = 750
     )
     message("Run ", run_id, ": finished timestep ", t)
   }
 
-  for (t in 0L:timesteps) {
-    agents <- agent_population_history[[paste0("timestep_", t)]]
-    t_map <- agent_map(agents, 201, "midpoint_lng", "midpoint_lat")
-    ggsave(
-      filename = file.path(run_dir, sprintf("agent_map_t-%d.png", t)),
-      plot = t_map,
-      width = 180,
-      height = 135,
-      units = "mm"
-    )
-  }
+  # for (t in 0L:timesteps) {
+  #   agents <- agent_population_history[[paste0("timestep_", t)]]
+  #   t_map <- agent_map(agents, 201, "midpoint_lng", "midpoint_lat")
+  #   ggsave(
+  #     filename = file.path(run_dir, sprintf("agent_map_t-%d.png", t)),
+  #     plot = t_map,
+  #     width = 180,
+  #     height = 135,
+  #     units = "mm"
+  #   )
+  # }
 
   saveRDS(
     agent_population_history,
