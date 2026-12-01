@@ -1,5 +1,17 @@
 # Agent Progress
 
+- 2026-12-01 — Implemented `init_simulated_population()` in `R/init_simulated_population.R` to sample a reproducible tropical-peaked latitude distribution, coastal mask cells, and ETE-proportional functional groups with cluster-derived traits.
+
+- 2026-12-01 — Updated `R/agent_map.R` to fix the overall suitability legend range at 0 to 1 and squish out-of-range values to the endpoints.
+
+- 2026-12-01 — Updated `scripts/static_model_run.R` to save timestep agent maps with a `.png` extension so `ggsave()` can select the output device.
+
+- 2026-12-01 — Updated `R/update_agent_population.R` to let `migrate_adapt` agents adapt in place when no viable migration cell exists, preventing `moved_agent` from being undefined.
+
+- 2026-12-01 — Updated `R/agents_reproduce.R` to clone reproducing agents by selected row indices, preserving one child row per reproduction event when parent IDs repeat.
+
+- 2026-12-01 — Updated `data_assembly/scratch_work/scratch_26-01-12.R` to clone reproducing agents by selected row indices, preserving one child row per reproduction event when parent IDs repeat.
+
 - 2026-11-13 00:00:00 UTC — Implemented `record_agent_population()` in `R/record_agent_population.R` to append each population data frame under a timestep-based list name.
 
 - 2026-11-09 00:00:00 UTC — Added a tolerance-based latitude index matching example to `R/get_accessible_cells.R`.
