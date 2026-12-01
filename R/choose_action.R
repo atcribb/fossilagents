@@ -9,9 +9,10 @@ choose_action <- function(agent, world_file){
   base_adaptation <- 0.05
   
   #environmental stress weightings 
+  #weights ask: how much action can we take if we are very stressed?
   stress <- (1-agent_state$overall_suitability)^2
-  stress_weight_migration <- 0.5 #weights ask: how much action can we take if we are very stressed?
-  stress_weight_adaptation <- 0.5
+  stress_weight_migration <- 0.1  #favor migration
+  stress_weight_adaptation <- 0.6 #weight against adaptation in favor of niche conservationism 
   
   #dispersal ability
   if(agent_state$motility_capacity == 'high'){
