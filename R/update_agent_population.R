@@ -56,6 +56,7 @@ update_agents <- function(agents, timestep, history_list, world_file, carrying_c
       
       #move
       cell_check <- nrow(get_accessible_cells(this_agent, this_agent$mobility, 'cell_id')$viable_surrounding_cells)
+      moved_agent <- this_agent
       if(cell_check>0){
         moved_agent <- move_agent(this_agent)
       }
