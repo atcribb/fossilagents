@@ -1,5 +1,29 @@
 # Agent Progress
 
+- 2026-12-01 — Replaced interpolated colours in `scripts/figures/functional_group_longevity.R` with 20 explicit saturated custom colours for distinct functional-group rows.
+
+- 2026-12-01 — Fixed `scripts/figures/functional_group_longevity.R` palette sizing by interpolating the earthy Paletteer palette to the observed numeric functional-group levels.
+
+- 2026-12-01 — Updated `scripts/figures/functional_group_longevity.R` to make zero persistence transparent and use an earthy Paletteer discrete colour palette.
+
+- 2026-12-01 — Updated `scripts/figures/functional_group_longevity.R` to order functional groups numerically on the y-axis.
+
+- 2026-12-01 — Added `scripts/figures/functional_group_longevity.R` to plot functional group presence by timestep, with rectangle opacity representing the proportion of model runs where each group persists.
+
+- 2026-12-01 — Added all-agent raw median value plots to `scripts/figures/niche_adaptation.R`, alongside the existing percentage-change plots.
+
+- 2026-12-01 — Added all-agent niche shift figures to `scripts/figures/niche_adaptation.R`, with signed percentage change from each run's initial median and across-run range ribbons.
+
+- 2026-12-01 — Updated `scripts/figures/niche_adaptation.R` to summarize adapted niche medians and calculate signed percentage changes from each run's timestep 0 baseline, displaying raw values and percentage change with run-range ribbons.
+
+- 2026-12-01 — Updated `scripts/figures/niche_adaptation.R` to overlay functional groups as distinct coloured lines and uncertainty ribbons in one plot per niche.
+
+- 2026-12-01 — Replaced the copied heatmap workflow in `scripts/figures/niche_adaptation.R` with per-run summaries and all-agent/functional-group figures for adapted temperature, oxygen, and Cexp niches, using the run range at each timestep as the uncertainty ribbon.
+
+- 2026-12-01 — Updated `scripts/figures/timestep_heatmaps.R` to colour H3 cells by their share of the timestep's agents while retaining cell counts.
+
+- 2026-12-01 — Updated `scripts/figures/timestep_heatmaps.R` to bin timestep agent coordinates into H3 resolution 2 cells and plot cell counts as hexagons without a basemap.
+
 - 2026-12-01 11:59:19 GMT — Updated `scripts/run_static_model_batch.R` to save `agent_population_history` as a timestamped RDS file in each run's timestamped output folder.
 
 - 2026-12-01 — Added `scripts/run_static_model_batch.R` to run the static model 20 times with per-run timestamped output directories and deterministic distinct seeds; updated `scripts/initialise_simulated_agent_population.R` to use the supplied `world_state` path while retaining its prior default.
