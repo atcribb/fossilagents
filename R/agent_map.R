@@ -17,7 +17,7 @@ agent_map <- function(timebin_fossil_data, age_of_timebin_Ma, p_lng_column_name,
     geom_sf(data=edge_sf, fill='#E0FBFC') +
     geom_sf(data=coasts_sf, fill='gray90', col='gray85') +
     geom_sf(data=fossils_transformed, aes(fill=overall_suitability), col='black', shape=21, size=4) + 
-    scale_fill_viridis_c() +
+    scale_fill_viridis_c(limits=c(0, 1), oob=scales::squish) +
     theme_bw() +
     theme(
       panel.border=element_rect(fill=NA),
