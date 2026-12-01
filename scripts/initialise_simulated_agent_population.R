@@ -8,12 +8,14 @@ agent_state_0$oxygen_suitability <- rep(NA, nrow(agent_state_0))
 agent_state_0$food_suitability <- rep(NA, nrow(agent_state_0))
 agent_state_0$overall_suitability <- rep(NA, nrow(agent_state_0))
 
-file_201 <- "~/Desktop/Manucripts/phanero_cgenie/muffin.CB.L23z_201_z32.BASES-1.config"
+if (!exists("world_state", inherits = TRUE)) {
+  world_state <- "~/Desktop/Manucripts/phanero_cgenie/muffin.CB.L23z_201_z32.BASES-1.config"
+}
 
 for(i in 1:nrow(agent_state_0)){
   
   agent_state <- agent_state_0[i,]
-  agent_suitability <- read_environment(agent_state, "lat", "lng", file_201)
+  agent_suitability <- read_environment(agent_state, "lat", "lng", world_state)
   
   agent_state_0$temp_suitability[i] <- agent_suitability$temp_suitability
   agent_state_0$oxygen_suitability[i] <- agent_suitability$oxygen_suitability

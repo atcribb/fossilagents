@@ -1,5 +1,7 @@
 # Agent Progress
 
+- 2026-12-01 — Added `scripts/run_static_model_batch.R` to run the static model 20 times with per-run timestamped output directories and deterministic distinct seeds; updated `scripts/initialise_simulated_agent_population.R` to use the supplied `world_state` path while retaining its prior default.
+
 - 2026-12-01 — Implemented `init_simulated_population()` in `R/init_simulated_population.R` to sample a reproducible tropical-peaked latitude distribution, coastal mask cells, and ETE-proportional functional groups with cluster-derived traits.
 
 - 2026-12-01 — Updated `R/agent_map.R` to fix the overall suitability legend range at 0 to 1 and squish out-of-range values to the endpoints.
