@@ -8,8 +8,10 @@ library(R.utils)
 sourceDirectory("R/", modifiedOnly = FALSE)
 
 # Supply the cGENIE configuration path when prompted, or set it before sourcing
+world_state <- "~/Desktop/Manucripts/phanero_cgenie/muffin.CB.L23z_201_z32.BASES-1.config"
+
 # this script with: world_state <- "path/to/file.config"
-if (!exists("world_state", inherits = TRUE) || length(world_state) != 1L ||
+if (!exists("world_state", inherits = TRUE) || length(world_state) != 1 ||
     is.na(world_state) || !nzchar(world_state)) {
   world_state <- readline("Path to cGENIE world_state configuration: ")
 }
@@ -18,15 +20,15 @@ if (!file.exists(world_state)) {
   stop("world_state file does not exist: ", world_state)
 }
 
-n_runs <- 20L
-timesteps <- 50L
+n_runs <- 5
+timesteps <- 50
 output_root <- "output"
 dir.create(output_root, recursive = TRUE, showWarnings = FALSE)
 
 for (run_id in seq_len(n_runs)) {
   # Distinct reproducible seeds make each run independent but repeatable.
   set.seed(540L + run_id)
-  run_timestamp <- format(Sys.time(), "%Y-%m-%d-%H-%M-%S")
+  run_timestamp <- format(Sys.time(), "%Y-%m-%d-%H:%M")
   run_dir <- file.path(output_root, paste0(run_timestamp, "-run-", sprintf("%02d", run_id)))
   dir.create(run_dir, recursive = TRUE, showWarnings = FALSE)
 
@@ -61,4 +63,9 @@ for (run_id in seq_len(n_runs)) {
       units = "mm"
     )
   }
+
+  saveRDS(
+    agent_population_history,
+    file = file.path(run_dir, paste0("agent_population_history-", run_timestamp, ".rds"))
+  )
 }

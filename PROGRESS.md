@@ -1,5 +1,7 @@
 # Agent Progress
 
+- 2026-12-01 11:59:19 GMT — Updated `scripts/run_static_model_batch.R` to save `agent_population_history` as a timestamped RDS file in each run's timestamped output folder.
+
 - 2026-12-01 — Added `scripts/run_static_model_batch.R` to run the static model 20 times with per-run timestamped output directories and deterministic distinct seeds; updated `scripts/initialise_simulated_agent_population.R` to use the supplied `world_state` path while retaining its prior default.
 
 - 2026-12-01 — Implemented `init_simulated_population()` in `R/init_simulated_population.R` to sample a reproducible tropical-peaked latitude distribution, coastal mask cells, and ETE-proportional functional groups with cluster-derived traits.
